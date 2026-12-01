@@ -1,5 +1,6 @@
 {
   "name": "trouble-painter-server",
+  "license": "UNLICENSED",
   "private": true,
   "type": "module",
   "engines": {

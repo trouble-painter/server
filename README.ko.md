@@ -4,13 +4,20 @@
 
 로그인과 몇 가지 조회는 HTTP로, 방 안에서 일어나는 모든 일은 WebSocket으로 처리합니다.
 
-[English](README.md)
-
 ## 링크
 
-- [앱 스토어](https://apps.apple.com/app/id6836675233)
-- [플레이 스토어](https://play.google.com/store/apps/details?id=kr.co.devstory.troublepainter.prod)
-- 블로그: [1편](https://blog.devstory.co.kr/post/trouble-painter-01/), [2편](https://blog.devstory.co.kr/post/trouble-painter-02/)
+[English](README.md) | [한국어](README.ko.md)
+
+| 구분 | 링크 |
+| --- | --- |
+| 📱 다운로드 | [앱 스토어](https://apps.apple.com/app/id6836675233) · [플레이 스토어](https://play.google.com/store/apps/details?id=kr.co.devstory.troublepainter.prod) |
+| 💻 소스 | [앱 GitHub](https://github.com/trouble-painter/app) |
+| 🎬 영상 | [플레이 영상](https://youtu.be/5JGwtb4CM7I) |
+| 📝 블로그 | [1부. Trouble Painter - 드로잉 마피아 게임](https://blog.devstory.co.kr/post/trouble-painter-01/)<br>[2부. Flutter로 실시간 드로잉 게임 만들기](https://blog.devstory.co.kr/post/trouble-painter-02/) |
+
+![ko1-min](https://github.com/user-attachments/assets/b4d3e679-5688-4870-9fa3-790091cd134f)
+![ko2-min](https://github.com/user-attachments/assets/d65f61cb-9a52-4093-835d-2fd5ea22d12a)
+![ko3-min](https://github.com/user-attachments/assets/9242390e-0c45-4cf3-be85-d82626281838)
 
 ## 기능
 
@@ -21,6 +28,12 @@
 - 접속 끊김 유예 시간, 재시작 후 SQLite 스냅샷으로 방 복원
 - SQLite에 게임 기록을 저장하고 매일 백업
 - 루프백에서만 제공하는 Prometheus 메트릭
+
+## 게임 흐름
+
+한 판은 준비, 그리기 턴, 투표, 정답 입력, 결과 단계로 흐르고, 단계마다 마감 시각이 있습니다. 방마다 마감 시각에 맞춘 타이머를 하나만 두고, 타이머가 울리면 다음 단계로 넘어갑니다. 아래는 화면별로 서버와 클라이언트가 주고받는 동작을 정리한 설계 문서입니다.
+
+![화면별 상태와 동작](docs/images/socket-flow.ko.png)
 
 ## 기술 스택
 
@@ -67,6 +80,8 @@ src/
 
 WebSocket 엔드포인트는 `/ws`입니다. 메시지 타입은 [src/shared/adapters/ws/protocol.ts](src/shared/adapters/ws/protocol.ts)에 정의되어 있습니다.
 
+![WebSocket 요청과 응답 문서](docs/images/websocket-doc.ko.png)
+
 ## 시작하기
 
 필요한 것: `.nvmrc`에 적힌 버전의 Node.js
@@ -105,10 +120,18 @@ npm run start:dev
 
 `.env/` 디렉터리는 의도적으로 gitignore되어 있습니다. 환경별 설정, 비밀 값, 키워드 데이터, 서비스 계정 키, 배포 스크립트가 들어 있으며, 별도의 비공개 저장소로 관리합니다. 이 저장소에는 비밀 값이 없습니다.
 
+## 모니터링
+
+Prometheus가 메트릭을 수집하고 Grafana로 진행 중인 방, WebSocket 연결, 매칭 대기열과 수락률, 승자별 게임 수, Warn/Error 로그 수, CPU·메모리·디스크를 한 화면에 보여 줍니다. 대시보드는 [monitoring/grafana/dashboards](monitoring/grafana/dashboards)에 있습니다.
+
+![Grafana 대시보드](docs/images/grafana.png)
+
 ## 배포
 
 배포는 `make deploy-dev`와 `make deploy-prod`로 실행하며, 이 명령은 비공개 `.env/` 안의 스크립트를 호출합니다. [monitoring](monitoring)과 [backup](backup) 디렉터리에는 Prometheus, Grafana, 일일 백업 작업을 위한 systemd 유닛과 설정이 있습니다.
 
 ## 라이선스
 
-아직 라이선스를 정하지 않았습니다. 라이선스가 추가되기 전까지는 모든 권리를 보유합니다.
+Copyrights © 2026 DevStory. All Rights Reserved.
+
+이 저장소는 참고용으로만 공개됩니다. 상업적이든 비상업적이든 사용, 수정, 배포를 포함한 어떤 사용도 허용되지 않습니다. 자세한 내용은 [LICENSE](LICENSE)를 참고하세요.

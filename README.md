@@ -4,13 +4,20 @@ Backend for **Trouble Painter**, a real-time multiplayer drawing game. Players t
 
 The server speaks plain HTTP for sign-in and a few lookups, and WebSocket for everything that happens inside a room.
 
-[한국어](README.ko.md)
-
 ## Links
 
-- [App Store](https://apps.apple.com/app/id6836675233)
-- [Play Store](https://play.google.com/store/apps/details?id=kr.co.devstory.troublepainter.prod)
-- Blog: [Part 1](https://blog.devstory.co.kr/en/post/trouble-painter-01/), [Part 2](https://blog.devstory.co.kr/en/post/trouble-painter-02/)
+[English](README.md) | [한국어](README.ko.md)
+
+| Category | Link |
+| --- | --- |
+| 📱 Download | [App Store](https://apps.apple.com/app/id6836675233) · [Play Store](https://play.google.com/store/apps/details?id=kr.co.devstory.troublepainter.prod) |
+| 💻 Source | [App GitHub](https://github.com/trouble-painter/app) |
+| 🎬 Video | [Play Video](https://youtu.be/Rr4ILn0ddPI) |
+| 📝 Blog | [Part 1. Trouble Painter - Drawing Mafia Game](https://blog.devstory.co.kr/en/post/trouble-painter-01/)<br>[Part 2. Create a real-time drawing game with Flutter](https://blog.devstory.co.kr/en/post/trouble-painter-02/) |
+
+![en1-min](https://github.com/user-attachments/assets/f4d8f15d-4225-4dee-b6db-a3cf8c96095e)
+![en2-min](https://github.com/user-attachments/assets/0969ad42-1262-48f4-a63d-e0749afb8c02)
+![en3-min](https://github.com/user-attachments/assets/5a306275-41ff-4add-9986-98c5b26a23b8)
 
 ## Features
 
@@ -21,6 +28,12 @@ The server speaks plain HTTP for sign-in and a few lookups, and WebSocket for ev
 - Disconnect grace periods, and rooms restored after a restart from a SQLite snapshot.
 - Game history stored in SQLite, with a daily backup job.
 - Prometheus metrics served on loopback only.
+
+## Game flow
+
+A game flows through ready, drawing turns, vote, answer and result phases, and each phase has a deadline. Each room keeps exactly one timer set to its deadline and moves on to the next phase when it fires. The design sheet below lists, per screen, what the client and the server do.
+
+![State and actions per screen](docs/images/socket-flow.en.png)
 
 ## Tech stack
 
@@ -67,6 +80,8 @@ Rooms live in memory while the server runs and are snapshotted to SQLite so they
 
 The WebSocket endpoint is `/ws`. Message types are defined in [src/shared/adapters/ws/protocol.ts](src/shared/adapters/ws/protocol.ts).
 
+![WebSocket requests and responses](docs/images/websocket-doc.en.png)
+
 ## Getting started
 
 Requirements: the Node.js version in `.nvmrc`.
@@ -105,10 +120,18 @@ Besides the settings, a running server needs:
 
 The `.env/` directory is gitignored on purpose. It holds environment settings, secrets, keyword data, service account keys and deployment scripts, and is kept in a separate private repository. Nothing in this repository contains a secret.
 
+## Monitoring
+
+Prometheus scrapes the metrics and Grafana shows rooms in play, WebSocket connections, matching queue and accept rate, games by winner, Warn/Error log counts, and CPU, memory and disk. The dashboard is in [monitoring/grafana/dashboards](monitoring/grafana/dashboards).
+
+![Grafana dashboard](docs/images/grafana.png)
+
 ## Deployment
 
 Deployment targets are driven by `make deploy-dev` and `make deploy-prod`, which call scripts in the private `.env/` directory. The [monitoring](monitoring) and [backup](backup) directories contain the systemd units and configs for Prometheus, Grafana and the daily backup job.
 
 ## License
 
-No license has been chosen yet. Until one is added, all rights are reserved.
+Copyrights © 2026 DevStory. All Rights Reserved.
+
+This repository is published for reference only. No use of any kind is permitted, commercial or non-commercial, including using, modifying and distributing it. See [LICENSE](LICENSE) for details.
